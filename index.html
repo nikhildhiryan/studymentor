@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Mentor - Premium Study Planner & Focus Suite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Local stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+                </div>
+                <h2>Study Mentor</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-target="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#pomodoro" class="nav-item" data-target="pomodoro">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Focus Timer</span>
+                </a>
+                <a href="#todo" class="nav-item" data-target="todo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <span>Study Tasks</span>
+                </a>
+                <a href="#flashcards" class="nav-item" data-target="flashcards">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    <span>Flashcards</span>
+                </a>
+                <a href="#quiz" class="nav-item" data-target="quiz">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 3v5h5"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                    <span>Quiz Space</span>
+                </a>
+                <a href="#reminders" class="nav-item" data-target="reminders">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span>Reminders</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar">U</div>
+                    <div class="user-info">
+                        <span class="user-name">Scholar Mode</span>
+                        <span class="user-status">Active Learner</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile Menu Trigger -->
+        <button class="mobile-menu-toggle" id="menuToggle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <!-- Main Viewport -->
+        <main class="main-content">
+            <!-- Alert Banner System -->
+            <div id="alertContainer" class="alert-container"></div>
+
+            <!-- DASHBOARD VIEW -->
+            <section id="dashboard" class="content-section active">
+                <header class="section-header">
+                    <div>
+                        <h1>Welcome Back, Scholar</h1>
+                        <p class="subtitle">Here's your productivity overview for today.</p>
+                    </div>
+                    <div class="current-date" id="dashboardDate">July 4, 2026</div>
+                </header>
+
+                <div class="dashboard-grid">
+                    <!-- Progress Card -->
+                    <div class="glass-card main-stats-card">
+                        <h3>Daily Progress</h3>
+                        <div class="progress-radial-wrapper">
+                            <svg class="radial-progress-svg" viewBox="0 0 120 120">
+                                <circle class="radial-bg" cx="60" cy="60" r="50"></circle>
+                                <circle class="radial-progress" id="dailyProgressRing" cx="60" cy="60" r="50"></circle>
+                            </svg>
+                            <div class="radial-text">
+                                <span id="progressPercentage">0%</span>
+                                <small>Tasks Done</small>
+                            </div>
+                        </div>
+                        <div class="stats-summary">
+                            <div class="stat-mini">
+                                <span id="dashTasksCompleted">0</span>
+                                <label>Tasks Done</label>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-mini">
+                                <span id="dashFocusSessions">0</span>
+                                <label>Intervals Completed</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Focus Quick Start -->
+                    <div class="glass-card focus-quick-card">
+                        <div class="card-header">
+                            <h3>Focus Space</h3>
+                            <span class="badge badge-glow" id="dashTimerMode">Study</span>
+                        </div>
+                        <div class="dash-timer-display" id="dashTimerClock">25:00</div>
+                        <div class="dash-timer-controls">
+                            <button class="btn btn-primary btn-round" id="dashTimerBtn">
+                                <svg id="dashPlayIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <svg id="dashPauseIcon" viewBox="0 0 24 24" fill="currentColor" class="hidden"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                            </button>
+                            <button class="btn btn-secondary btn-icon" id="dashTimerSkipBtn" title="Skip Session">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Motivational Quote Card -->
+                    <div class="glass-card quote-card">
+                        <div class="quote-icon">“</div>
+                        <p class="quote-text" id="quoteText">The secret of getting ahead is getting started.</p>
+                        <div class="quote-author" id="quoteAuthor">— Mark Twain</div>
+                        <button class="btn btn-icon-small" id="refreshQuote" title="New Quote">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-secondary-grid">
+                    <!-- Urgent Tasks -->
+                    <div class="glass-card">
+                        <div class="card-header-flex">
+                            <h3>Urgent Tasks</h3>
+                            <a href="#todo" class="view-all-link">Manage Tasks &rarr;</a>
+                        </div>
+                        <div class="dash-todo-list" id="dashTodoList">
+                            <!-- Populated by JS -->
+                            <p class="empty-state">No pending tasks for today. Awesome!</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="glass-card stats-overview-card">
+                        <h3>Study Log Stats</h3>
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <span class="stat-number" id="statsTotalFocus">0m</span>
+                                <span class="stat-label">Focus Time</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number" id="statsFlashcards">0</span>
+                                <span class="stat-label">Cards Studied</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number" id="statsQuizzes">0</span>
+                                <span class="stat-label">Quizzes Completed</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number" id="statsQuizAvg">0%</span>
+                                <span class="stat-label">Quiz Avg Score</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOCUS TIMER SECTION -->
+            <section id="pomodoro" class="content-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Focus Station</h1>
+                        <p class="subtitle">Boost your productivity using Pomodoro Technique.</p>
+                    </div>
+                </header>
+
+                <div class="focus-layout">
+                    <div class="focus-timer-main glass-card">
+                        <!-- Mode Tabs -->
+                        <div class="timer-tabs">
+                            <button class="timer-tab active" data-mode="work">Focus (25m)</button>
+                            <button class="timer-tab" data-mode="shortBreak">Short Break (5m)</button>
+                            <button class="timer-tab" data-mode="longBreak">Long Break (15m)</button>
+                        </div>
+
+                        <!-- Main Circular Timer -->
+                        <div class="timer-visual-wrapper">
+                            <svg class="main-timer-ring" viewBox="0 0 220 220">
+                                <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
+                                <circle class="ring-progress" id="timerProgressRing" cx="110" cy="110" r="100"></circle>
+                            </svg>
+                            <div class="timer-countdown" id="timerClock">25:00</div>
+                        </div>
+
+                        <!-- Timer Controls -->
+                        <div class="timer-control-row">
+                            <button class="btn btn-secondary btn-icon-large" id="timerReset" title="Reset Timer">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                            </button>
+                            
+                            <button class="btn btn-primary btn-play-pause" id="timerPlay">
+                                <span class="play-label-container" id="playLabel">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    Start Focus
+                                </span>
+                                <span class="play-label-container hidden" id="pauseLabel">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                                    Pause Session
+                                </span>
+                            </button>
+
+                            <button class="btn btn-secondary btn-icon-large" id="timerSkip" title="Skip Session">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="focus-settings glass-card">
+                        <h3>Session Environment</h3>
+                        
+                        <div class="settings-group">
+                            <label>Ambient Sound Layer</label>
+                            <div class="sound-selections">
+                                <button class="sound-btn active" data-sound="silent">
+                                    <span class="icon">🔇</span>
+                                    <span>Silent Focus</span>
+                                </button>
+                                <button class="sound-btn" data-sound="lofi">
+                                    <span class="icon">🎵</span>
+                                    <span>Chill Lo-Fi</span>
+                                </button>
+                                <button class="sound-btn" data-sound="rain">
+                                    <span class="icon">🌧️</span>
+                                    <span>Cozy Rain</span>
+                                </button>
+                                <button class="sound-btn" data-sound="waves">
+                                    <span class="icon">🌊</span>
+                                    <span>Ocean Waves</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="settings-group custom-intervals">
+                            <label>Custom Session Durations (minutes)</label>
+                            <div class="duration-inputs">
+                                <div class="dur-in">
+                                    <small>Focus</small>
+                                    <input type="number" id="inputWorkTime" value="25" min="1" max="60">
+                                </div>
+                                <div class="dur-in">
+                                    <small>Short Break</small>
+                                    <input type="number" id="inputShortTime" value="5" min="1" max="30">
+                                </div>
+                                <div class="dur-in">
+                                    <small>Long Break</small>
+                                    <input type="number" id="inputLongTime" value="15" min="1" max="60">
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary btn-full" id="applyDurations">Update Session Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDY TASKS SECTION -->
+            <section id="todo" class="content-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Study Planner & Tasks</h1>
+                        <p class="subtitle">Organize and schedule your academic assignments.</p>
+                    </div>
+                </header>
+
+                <div class="todo-layout">
+                    <!-- Task Creation -->
+                    <div class="todo-form-container glass-card">
+                        <h3>Plan New Task</h3>
+                        <form id="todoForm">
+                            <div class="form-group">
+                                <label for="taskTitle">Task Name / Description</label>
+                                <input type="text" id="taskTitle" placeholder="e.g. Solve Physics Chapter 4 Exercises" required autocomplete="off">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="taskCategory">Subject Category</label>
+                                    <select id="taskCategory">
+                                        <option value="General">📚 General</option>
+                                        <option value="Math">📐 Mathematics</option>
+                                        <option value="Science">🔬 Sciences</option>
+                                        <option value="Literature">✍️ Languages & Lit</option>
+                                        <option value="History">📜 History & Social</option>
+                                        <option value="Coding">💻 Coding & Tech</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="taskPriority">Priority Level</label>
+                                    <select id="taskPriority">
+                                        <option value="Low">🟢 Low Priority</option>
+                                        <option value="Medium" selected>🟡 Medium Priority</option>
+                                        <option value="High">🔴 High Priority</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="taskDueDate">Target Completion Date & Time</label>
+                                <input type="datetime-local" id="taskDueDate">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Add Task to Planner
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Tasks List Grid -->
+                    <div class="todo-list-container glass-card">
+                        <div class="list-header">
+                            <h3>Scheduled Tasks</h3>
+                            <div class="list-filters">
+                                <button class="filter-tab active" data-filter="all">All</button>
+                                <button class="filter-tab" data-filter="pending">Pending</button>
+                                <button class="filter-tab" data-filter="completed">Completed</button>
+                            </div>
+                        </div>
+
+                        <div class="tasks-scroll-area">
+                            <div class="tasks-list" id="tasksList">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FLASHCARDS SECTION -->
+            <section id="flashcards" class="content-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Flashcard Decks</h1>
+                        <p class="subtitle">Use active recall and spaced repetition for quick learning.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btnCreateDeck">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        New Study Deck
+                    </button>
+                </header>
+
+                <!-- Decks Grid View -->
+                <div id="decksView" class="decks-grid">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Create Deck Modal Dialog -->
+                <div id="deckModal" class="modal">
+                    <div class="modal-content glass-card">
+                        <span class="close-modal" id="closeDeckModal">&times;</span>
+                        <h2 id="deckModalTitle">Create Study Deck</h2>
+                        <form id="deckForm">
+                            <div class="form-group">
+                                <label for="deckTitle">Deck Title</label>
+                                <input type="text" id="deckTitle" placeholder="e.g. Biology - Cell Structure" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deckDescription">Description / Subject</label>
+                                <textarea id="deckDescription" placeholder="A summary of what this deck covers..." rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Deck Accent Style</label>
+                                <div class="color-picker-grid">
+                                    <label class="color-picker-opt active" style="--deck-accent: var(--neon-blue);"><input type="radio" name="deckColor" value="blue" checked></label>
+                                    <label class="color-picker-opt" style="--deck-accent: var(--neon-purple);"><input type="radio" name="deckColor" value="purple"></label>
+                                    <label class="color-picker-opt" style="--deck-accent: var(--neon-emerald);"><input type="radio" name="deckColor" value="emerald"></label>
+                                    <label class="color-picker-opt" style="--deck-accent: var(--neon-gold);"><input type="radio" name="deckColor" value="gold"></label>
+                                    <label class="color-picker-opt" style="--deck-accent: var(--neon-rose);"><input type="radio" name="deckColor" value="rose"></label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Save Study Deck</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Deck Details View (Inside a Deck) -->
+                <div id="deckDetailsView" class="deck-details-panel hidden">
+                    <div class="panel-header-row">
+                        <button class="btn btn-secondary btn-icon" id="btnBackToDecks">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        </button>
+                        <div>
+                            <h2 id="currentDeckTitle">Deck Name</h2>
+                            <p class="subtitle" id="currentDeckDescription">Deck description goes here.</p>
+                        </div>
+                        <div class="deck-action-buttons">
+                            <button class="btn btn-primary" id="btnStudyDeck">
+                                ⚡ Study Now
+                            </button>
+                            <button class="btn btn-secondary btn-icon" id="btnDeleteDeck" title="Delete Deck">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="deck-content-split">
+                        <!-- Add Flashcard Form -->
+                        <div class="glass-card card-builder-card">
+                            <h3>Create Flashcard</h3>
+                            <form id="cardForm">
+                                <div class="form-group">
+                                    <label for="cardFront">Front Side (Question / Concept)</label>
+                                    <textarea id="cardFront" placeholder="What is Mitochondria?" rows="3" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardBack">Back Side (Answer / Details)</label>
+                                    <textarea id="cardBack" placeholder="The powerhouse of the cell, generating ATP." rows="3" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">Add Card to Deck</button>
+                            </form>
+                        </div>
+
+                        <!-- Card List Table -->
+                        <div class="glass-card card-list-card">
+                            <h3>Cards in Deck (<span id="deckCardCount">0</span>)</h3>
+                            <div class="cards-list-scroll">
+                                <div class="card-items-container" id="deckCardsList">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard Active Study View -->
+                <div id="studyView" class="study-session-panel hidden">
+                    <div class="panel-header-row">
+                        <button class="btn btn-secondary btn-icon" id="btnExitStudy">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                        <div>
+                            <h2>Studying: <span id="studyDeckTitle">Biology</span></h2>
+                            <p class="subtitle">Active Study Session Progress</p>
+                        </div>
+                        <div class="study-progress-bubble">
+                            <span id="studyCardProgressText">1 / 10</span>
+                        </div>
+                    </div>
+
+                    <div class="study-progress-bar-container">
+                        <div class="study-progress-bar-fill" id="studyProgressBar"></div>
+                    </div>
+
+                    <!-- 3D Flippable Card Arena -->
+                    <div class="card-arena">
+                        <div class="flashcard-3d" id="studyFlashcard">
+                            <!-- Front Face -->
+                            <div class="card-face card-front">
+                                <div class="card-face-badge">Front</div>
+                                <div class="card-text-val" id="studyCardFrontText">Question text goes here.</div>
+                                <div class="card-hint">Click Card to Flip</div>
+                            </div>
+                            <!-- Back Face -->
+                            <div class="card-face card-back">
+                                <div class="card-face-badge">Back</div>
+                                <div class="card-text-val" id="studyCardBackText">Answer details go here.</div>
+                                <div class="card-hint">Click Card to Flip Back</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flip Control & Review Responses -->
+                    <div class="study-controls">
+                        <div id="beforeFlipControls">
+                            <button class="btn btn-primary btn-large btn-glow-anim" id="btnRevealCard">Reveal Answer (Spacebar)</button>
+                        </div>
+                        <div id="afterFlipControls" class="hidden">
+                            <p class="score-question">How well did you recall this concept?</p>
+                            <div class="rate-buttons">
+                                <button class="btn btn-rating rate-hard" data-rating="hard">
+                                    <span class="emoji">🔴</span>
+                                    <span>Hard</span>
+                                </button>
+                                <button class="btn btn-rating rate-medium" data-rating="medium">
+                                    <span class="emoji">🟡</span>
+                                    <span>Medium</span>
+                                </button>
+                                <button class="btn btn-rating rate-easy" data-rating="easy">
+                                    <span class="emoji">🟢</span>
+                                    <span>Easy</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUIZ SPACE SECTION -->
+            <section id="quiz" class="content-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Quiz Arena</h1>
+                        <p class="subtitle">Test your subject mastery with customized quizzes.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btnShowQuizCreator">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Create Custom Quiz
+                    </button>
+                </header>
+
+                <!-- Quizzes Catalog -->
+                <div id="quizListView" class="quizzes-grid">
+                    <!-- Populated by JS with Pre-loaded Quiz & Custom Quizzes -->
+                </div>
+
+                <!-- Quiz Creator Form Modal -->
+                <div id="quizCreatorModal" class="modal">
+                    <div class="modal-content glass-card large-modal">
+                        <span class="close-modal" id="closeQuizCreatorModal">&times;</span>
+                        <h2>Design Study Quiz</h2>
+                        <form id="quizCreatorForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="quizTitle">Quiz Name / Topic</label>
+                                    <input type="text" id="quizTitle" placeholder="e.g. Cognitive Science Quiz" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="quizSubject">Subject Category</label>
+                                    <input type="text" id="quizSubject" placeholder="e.g. Psychology" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="quizDesc">Short Description</label>
+                                <input type="text" id="quizDesc" placeholder="Learn how your brain encodes and retrieves information..." required>
+                            </div>
+
+                            <hr class="modal-divider">
+
+                            <div class="quiz-questions-builder">
+                                <div class="builder-header">
+                                    <h3>Questions Set (<span id="creatorQuestionCount">0</span> Added)</h3>
+                                    <button type="button" class="btn btn-secondary btn-small" id="btnAddQuestionToBuilder">+ Add Question</button>
+                                </div>
+
+                                <div class="builder-scroll-area" id="quizBuilderQuestionsList">
+                                    <!-- Dynamic Questions Cards -->
+                                    <p class="empty-state">No questions added yet. Click "+ Add Question" to start building your quiz.</p>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full mt-10">Deploy Custom Quiz</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Quiz Play Interface -->
+                <div id="quizPlayView" class="quiz-play-panel hidden">
+                    <div class="panel-header-row">
+                        <button class="btn btn-secondary btn-icon" id="btnQuitQuiz">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                        <div>
+                            <h2 id="activeQuizTitle">Memory Science Quiz</h2>
+                            <p class="subtitle" id="activeQuizSubject">Cognitive Psychology</p>
+                        </div>
+                        <div class="quiz-progress-metrics">
+                            <span class="quiz-counter" id="activeQuizCounter">Question 1 of 10</span>
+                        </div>
+                    </div>
+
+                    <div class="quiz-progress-bar-container">
+                        <div class="quiz-progress-bar-fill" id="quizProgressBarFill"></div>
+                    </div>
+
+                    <div class="quiz-game-arena">
+                        <!-- Active Question Card -->
+                        <div class="glass-card quiz-question-card">
+                            <div class="question-stem" id="quizQuestionText">
+                                What cognitive process involves organizing information into groups to make it easier to recall?
+                            </div>
+                            <div class="quiz-choices-grid" id="quizChoicesGrid">
+                                <!-- Populated dynamically with buttons -->
+                            </div>
+                        </div>
+
+                        <!-- Feedback notification footer -->
+                        <div class="quiz-feedback-banner hidden" id="quizFeedbackBanner">
+                            <span class="feedback-icon" id="quizFeedbackIcon">✅</span>
+                            <div class="feedback-text">
+                                <h4 id="quizFeedbackHeading">Correct Answer!</h4>
+                                <p id="quizFeedbackExplanation">Explanation text explaining why the option was right or wrong.</p>
+                            </div>
+                            <button class="btn btn-primary btn-next-question" id="btnNextQuizQuestion">Next Question &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Completion Scoreboard View -->
+                <div id="quizScoreView" class="quiz-scoreboard hidden">
+                    <div class="glass-card score-panel-card">
+                        <div class="trophy-glow">🏆</div>
+                        <h2>Quiz Finished!</h2>
+                        <p class="subtitle" id="quizScoreSubtitle">You have completed: Quiz Name</p>
+
+                        <div class="main-score-bubble">
+                            <span id="quizFinalScorePercent">70%</span>
+                            <small id="quizScoreFraction">7 out of 10</small>
+                        </div>
+
+                        <div class="scoreboard-stats">
+                            <div class="score-stat-box">
+                                <span id="scoreAccuracy">70%</span>
+                                <label>Accuracy</label>
+                            </div>
+                            <div class="score-stat-box">
+                                <span id="scoreTime">--</span>
+                                <label>Completion Time</label>
+                            </div>
+                        </div>
+
+                        <p class="score-message" id="scoreMessage">Fantastic effort! Spaced learning will help consolidate these answers further.</p>
+
+                        <div class="scoreboard-actions">
+                            <button class="btn btn-primary" id="btnRestartQuiz">Retake Quiz</button>
+                            <button class="btn btn-secondary" id="btnExitQuizScoreboard">Back to Quiz Space</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REMINDERS SECTION -->
+            <section id="reminders" class="content-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Study Reminders</h1>
+                        <p class="subtitle">Set automated alerts to keep you on schedule.</p>
+                    </div>
+                </header>
+
+                <div class="reminders-layout">
+                    <div class="reminder-scheduler-form glass-card">
+                        <h3>Schedule Alerter</h3>
+                        <form id="reminderForm">
+                            <div class="form-group">
+                                <label for="remTitle">Reminder Topic</label>
+                                <input type="text" id="remTitle" placeholder="e.g. Start Biology Revision" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="remTime">Trigger Time</label>
+                                <input type="datetime-local" id="remTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="remType">Alert Method</label>
+                                <select id="remType">
+                                    <option value="in-app">Visual In-App Alert (Browser Audio)</option>
+                                    <option value="push">System Desktop Push Notification (Requires Permission)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                🔔 Set Reminder Alerter
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="active-reminders-list glass-card">
+                        <div class="card-header-flex">
+                            <h3>Scheduled Reminders Queue</h3>
+                            <button class="btn btn-secondary btn-small" id="btnRequestNotificationPermission">Enable Desktop Push Notifications</button>
+                        </div>
+                        <div class="reminders-scroll-area">
+                            <div class="reminders-queue" id="remindersQueue">
+                                <!-- Populated by JS -->
+                                <p class="empty-state">No scheduled alarms active. Plan one on the left!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Hidden audio element for timer alarm -->
+    <audio id="alarmSound" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==\"></audio>
+
+    <!-- JS Module Imports -->
+    <script src="js/app.js"></script>
+    <script src="js/todo.js"></script>
+    <script src="js/pomodoro.js"></script>
+    <script src="js/flashcards.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/reminders.js"></script>
+</body>
+</html>

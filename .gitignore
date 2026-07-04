@@ -1,0 +1,20 @@
+# Logs and databases
+*.log
+*.sqlite
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Local IDE configuration files
+.vscode/
+.idea/
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
